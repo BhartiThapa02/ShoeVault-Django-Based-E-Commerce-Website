@@ -1,0 +1,185 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Frequently Asked Questions - ShoeVault{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="gradient-bg text-white py-12 sm:py-16 md:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold mb-4 sm:mb-6">Frequently Asked Questions</h1>
+        <p class="text-lg sm:text-xl md:text-2xl text-gray-100 max-w-3xl mx-auto">Find answers to common questions about shopping with ShoeVault</p>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div class="space-y-4 sm:space-y-6">
+        <!-- FAQ Item 1 -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+            <button class="faq-toggle w-full px-6 sm:px-8 py-4 sm:py-5 text-left flex items-center justify-between hover:bg-gray-50 transition-colors" onclick="toggleFAQ(this)">
+                <span class="text-lg sm:text-xl font-bold text-gray-800">What payment methods do you accept?</span>
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gray-600 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+            </button>
+            <div class="faq-content hidden px-6 sm:px-8 pb-4 sm:pb-5">
+                <p class="text-gray-700 text-sm sm:text-base leading-relaxed">We accept Cash on Delivery (COD), Credit/Debit Cards, UPI, Net Banking, and popular digital wallets like Paytm, PhonePe, and Google Pay. All online payments are processed securely.</p>
+            </div>
+        </div>
+
+        <!-- FAQ Item 2 -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+            <button class="faq-toggle w-full px-6 sm:px-8 py-4 sm:py-5 text-left flex items-center justify-between hover:bg-gray-50 transition-colors" onclick="toggleFAQ(this)">
+                <span class="text-lg sm:text-xl font-bold text-gray-800">How do I track my order?</span>
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gray-600 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+            </button>
+            <div class="faq-content hidden px-6 sm:px-8 pb-4 sm:pb-5">
+                <p class="text-gray-700 text-sm sm:text-base leading-relaxed mb-3">Once your order is shipped, you'll receive a tracking number via email and SMS. You can track your order status in real-time using the tracking link provided. You can also check your order status by logging into your account or contacting our customer service.</p>
+            </div>
+        </div>
+
+        <!-- FAQ Item 3 -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+            <button class="faq-toggle w-full px-6 sm:px-8 py-4 sm:py-5 text-left flex items-center justify-between hover:bg-gray-50 transition-colors" onclick="toggleFAQ(this)">
+                <span class="text-lg sm:text-xl font-bold text-gray-800">Can I cancel my order?</span>
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gray-600 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+            </button>
+            <div class="faq-content hidden px-6 sm:px-8 pb-4 sm:pb-5">
+                <p class="text-gray-700 text-sm sm:text-base leading-relaxed">Yes, you can cancel your order before it's shipped. If your order has already been shipped, you can return it using our 30-day return policy. Contact our customer service team immediately if you need to cancel an order.</p>
+            </div>
+        </div>
+
+        <!-- FAQ Item 4 -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+            <button class="faq-toggle w-full px-6 sm:px-8 py-4 sm:py-5 text-left flex items-center justify-between hover:bg-gray-50 transition-colors" onclick="toggleFAQ(this)">
+                <span class="text-lg sm:text-xl font-bold text-gray-800">What is your return policy?</span>
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gray-600 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+            </button>
+            <div class="faq-content hidden px-6 sm:px-8 pb-4 sm:pb-5">
+                <p class="text-gray-700 text-sm sm:text-base leading-relaxed">We offer a 30-day return policy. Items must be unworn, in original condition with tags and packaging intact. For detailed information, please visit our <a href="{% url 'returns' %}" class="text-blue-600 hover:text-blue-700 font-semibold">Returns Policy</a> page.</p>
+            </div>
+        </div>
+
+        <!-- FAQ Item 5 -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+            <button class="faq-toggle w-full px-6 sm:px-8 py-4 sm:py-5 text-left flex items-center justify-between hover:bg-gray-50 transition-colors" onclick="toggleFAQ(this)">
+                <span class="text-lg sm:text-xl font-bold text-gray-800">Do you ship internationally?</span>
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gray-600 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+            </button>
+            <div class="faq-content hidden px-6 sm:px-8 pb-4 sm:pb-5">
+                <p class="text-gray-700 text-sm sm:text-base leading-relaxed">Currently, we only ship within India. We're working on expanding our shipping services to international locations. Stay tuned for updates!</p>
+            </div>
+        </div>
+
+        <!-- FAQ Item 6 -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+            <button class="faq-toggle w-full px-6 sm:px-8 py-4 sm:py-5 text-left flex items-center justify-between hover:bg-gray-50 transition-colors" onclick="toggleFAQ(this)">
+                <span class="text-lg sm:text-xl font-bold text-gray-800">How do I know what size to order?</span>
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gray-600 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+            </button>
+            <div class="faq-content hidden px-6 sm:px-8 pb-4 sm:pb-5">
+                <p class="text-gray-700 text-sm sm:text-base leading-relaxed">Each product page includes a detailed size guide. We recommend measuring your foot length and comparing it with our size chart. If you're unsure, our customer service team can help you choose the right size. Remember, we offer free exchanges for size changes!</p>
+            </div>
+        </div>
+
+        <!-- FAQ Item 7 -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+            <button class="faq-toggle w-full px-6 sm:px-8 py-4 sm:py-5 text-left flex items-center justify-between hover:bg-gray-50 transition-colors" onclick="toggleFAQ(this)">
+                <span class="text-lg sm:text-xl font-bold text-gray-800">Are the product images accurate?</span>
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gray-600 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+            </button>
+            <div class="faq-content hidden px-6 sm:px-8 pb-4 sm:pb-5">
+                <p class="text-gray-700 text-sm sm:text-base leading-relaxed">Yes, we strive to provide accurate product images. However, colors may vary slightly due to screen settings and lighting conditions. If you receive a product that doesn't match the description, you can return it under our return policy.</p>
+            </div>
+        </div>
+
+        <!-- FAQ Item 8 -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+            <button class="faq-toggle w-full px-6 sm:px-8 py-4 sm:py-5 text-left flex items-center justify-between hover:bg-gray-50 transition-colors" onclick="toggleFAQ(this)">
+                <span class="text-lg sm:text-xl font-bold text-gray-800">How long does shipping take?</span>
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gray-600 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+            </button>
+            <div class="faq-content hidden px-6 sm:px-8 pb-4 sm:pb-5">
+                <p class="text-gray-700 text-sm sm:text-base leading-relaxed mb-3">Standard delivery takes 3-5 business days for most locations. Express delivery (1-2 days) is available in select cities for an additional charge. For detailed shipping information, visit our <a href="{% url 'shipping_info' %}" class="text-blue-600 hover:text-blue-700 font-semibold">Shipping Info</a> page.</p>
+            </div>
+        </div>
+
+        <!-- FAQ Item 9 -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+            <button class="faq-toggle w-full px-6 sm:px-8 py-4 sm:py-5 text-left flex items-center justify-between hover:bg-gray-50 transition-colors" onclick="toggleFAQ(this)">
+                <span class="text-lg sm:text-xl font-bold text-gray-800">Do you offer discounts or promotions?</span>
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gray-600 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+            </button>
+            <div class="faq-content hidden px-6 sm:px-8 pb-4 sm:pb-5">
+                <p class="text-gray-700 text-sm sm:text-base leading-relaxed">Yes! We regularly offer promotions, discounts, and seasonal sales. Subscribe to our newsletter to stay updated on the latest deals and exclusive offers. Follow us on social media for flash sales and limited-time discounts.</p>
+            </div>
+        </div>
+
+        <!-- FAQ Item 10 -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+            <button class="faq-toggle w-full px-6 sm:px-8 py-4 sm:py-5 text-left flex items-center justify-between hover:bg-gray-50 transition-colors" onclick="toggleFAQ(this)">
+                <span class="text-lg sm:text-xl font-bold text-gray-800">How can I contact customer service?</span>
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gray-600 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+            </button>
+            <div class="faq-content hidden px-6 sm:px-8 pb-4 sm:pb-5">
+                <p class="text-gray-700 text-sm sm:text-base leading-relaxed">You can reach us via email at <a href="mailto:support@shoevault.com" class="text-blue-600 hover:text-blue-700 font-semibold">support@shoevault.com</a>, call us at <a href="tel:+919876543210" class="text-blue-600 hover:text-blue-700 font-semibold">+91 9876543210</a>, or use our <a href="{% url 'contact' %}" class="text-blue-600 hover:text-blue-700 font-semibold">Contact Form</a>. Our customer service team is available Monday-Friday, 9 AM - 8 PM IST.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Still Have Questions -->
+    <div class="mt-12 sm:mt-16 bg-gradient-to-r from-blue-50 to-purple-50 rounded-3xl p-8 sm:p-12 text-center">
+        <h2 class="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6">Still Have Questions?</h2>
+        <p class="text-gray-700 text-base sm:text-lg mb-6 sm:mb-8">Can't find the answer you're looking for? Our customer service team is here to help.</p>
+        <a href="{% url 'contact' %}" class="inline-block gradient-bg text-white px-8 sm:px-12 py-4 sm:py-5 rounded-full font-bold text-lg sm:text-xl hover:opacity-90 transition-all shadow-lg">
+            Contact Us
+        </a>
+    </div>
+</section>
+
+{% block extra_js %}
+<script>
+    function toggleFAQ(button) {
+        const content = button.nextElementSibling;
+        const icon = button.querySelector('svg');
+        const isHidden = content.classList.contains('hidden');
+        
+        // Close all other FAQs
+        document.querySelectorAll('.faq-content').forEach(item => {
+            if (item !== content) {
+                item.classList.add('hidden');
+                item.previousElementSibling.querySelector('svg').classList.remove('rotate-180');
+            }
+        });
+        
+        // Toggle current FAQ
+        if (isHidden) {
+            content.classList.remove('hidden');
+            icon.classList.add('rotate-180');
+        } else {
+            content.classList.add('hidden');
+            icon.classList.remove('rotate-180');
+        }
+    }
+</script>
+{% endblock %}
+{% endblock %}
+
