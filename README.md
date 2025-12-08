@@ -82,8 +82,6 @@ python manage.py runserver
 ![Order](screenshots/order_confirmation.png)
 *Smooth checkout process with order confirmation*
 
-> **Note**: To add screenshots, run the application and use the `take_screenshots.py` script or capture them manually. See `screenshots/README.md` for detailed instructions.
-
 </div>
 
 ---
