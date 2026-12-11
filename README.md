@@ -29,8 +29,8 @@ A modern, fully-featured e-commerce Django application for selling premium footw
 
 ```bash
 # Clone the repository
-git clone <repository-url>
-cd myfirstapp_django
+git clone https://github.com/BhartiThapa02/shoevault-ecommerce.git
+cd shoevault-ecommerce
 
 # Install dependencies
 pip install -r requirements.txt
