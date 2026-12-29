@@ -227,8 +227,16 @@ def sync_cart(request):
             
             for product_id, item in local_cart.items():
                 if product_id not in merged_cart:
-                    # New item from localStorage - add it
-                    merged_cart[product_id] = item
+                    # Take the name and price from the database, never from the browser
+                    product = Product.objects.filter(id=product_id, is_active=True).first()
+                    if product:
+                        merged_cart[product_id] = {
+                            'name': product.name,
+                            'price': str(product.price),
+                            'quantity': max(1, int(item.get('quantity', 1))),
+                            'image_url': product.image_url,
+                            'slug': product.slug,
+                        }
                 else:
                     # Item exists in both - use the higher quantity
                     merged_cart[product_id]['quantity'] = max(

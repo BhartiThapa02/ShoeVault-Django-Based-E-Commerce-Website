@@ -9,12 +9,9 @@
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Production%20Ready-success?style=for-the-badge)
 ![Version](https://img.shields.io/badge/Version-1.0.0-brightgreen?style=for-the-badge)
-
 ![E-commerce](https://img.shields.io/badge/E--Commerce-Platform-FF6B6B?style=for-the-badge&logo=shopping-cart&logoColor=white)
 ![Responsive](https://img.shields.io/badge/Responsive-Design-4ECDC4?style=for-the-badge&logo=responsive-design&logoColor=white)
-![Backend](https://img.shields.io/badge/Backend-Django%20REST-FF6B9D?style=for-the-badge&logo=server&logoColor=white)
 ![Frontend](https://img.shields.io/badge/Frontend-TailwindCSS-06B6D4?style=for-the-badge&logo=css3&logoColor=white)
 ![Database](https://img.shields.io/badge/Database-MySQL-00758F?style=for-the-badge&logo=mysql&logoColor=white)
 ![Code Quality](https://img.shields.io/badge/Code-Quality%20Assured-00D9FF?style=for-the-badge&logo=code-quality&logoColor=white)
@@ -29,8 +26,8 @@ A modern, fully-featured e-commerce Django application for selling premium footw
 
 ```bash
 # Clone the repository
-git clone https://github.com/BhartiThapa02/shoevault-ecommerce.git
-cd shoevault-ecommerce
+git clone https://github.com/BhartiThapa02/ShoeVault-Django-Based-E-Commerce-Website.git
+cd ShoeVault-Django-Based-E-Commerce-Website
 
 # Install dependencies
 pip install -r requirements.txt
@@ -63,24 +60,29 @@ python manage.py runserver
 <div align="center">
 
 ### 🏠 Homepage
+
 ![Homepage](screenshots/homepage.png)
-*Modern and responsive homepage showcasing premium footwear collection*
+_Modern and responsive homepage showcasing premium footwear collection_
 
 ### 🛍️ Product Catalog
+
 ![Shop](screenshots/shop.png)
-*Browse through our extensive collection of premium shoes*
+_Browse through our extensive collection of premium shoes_
 
 ### 🛒 Shopping Cart
+
 ![Cart](screenshots/cart.png)
-*Seamless shopping experience with real-time cart updates*
+_Seamless shopping experience with real-time cart updates_
 
 ### 👨‍💼 Admin Panel
+
 ![Admin](screenshots/admin.png)
-*Premium admin interface for managing products and orders*
+_Premium admin interface for managing products and orders_
 
 ### 📦 Order Confirmation
+
 ![Order](screenshots/order_confirmation.png)
-*Smooth checkout process with order confirmation*
+_Smooth checkout process with order confirmation_
 
 </div>
 
@@ -104,23 +106,27 @@ python manage.py runserver
 ## Installation
 
 1. **Clone the repository or navigate to the project directory**
+
    ```bash
    cd myfirstapp_django
    ```
 
 2. **Install dependencies**
+
    ```bash
    pip install -r requirements.txt
    ```
 
 3. **Configure MySQL Database**
-   
+
    Create a MySQL database:
+
    ```sql
    CREATE DATABASE shoevault_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
    ```
-   
+
    Update database credentials in `shoe_store/settings.py` if needed:
+
    ```python
    DATABASES = {
        'default': {
@@ -135,17 +141,20 @@ python manage.py runserver
    ```
 
 4. **Run migrations**
+
    ```bash
    python manage.py makemigrations
    python manage.py migrate
    ```
 
 5. **Create superuser (for admin access)**
+
    ```bash
    python manage.py createsuperuser
    ```
 
 6. **Run the development server**
+
    ```bash
    python manage.py runserver
    ```
@@ -175,18 +184,21 @@ myfirstapp_django/
 ## Key Features Explained
 
 ### Dual Storage Cart System
+
 - Cart items are stored in browser localStorage for instant access
 - Simultaneously synced with Django session for server-side processing
 - Automatic synchronization every 5 seconds
 - Cart persists across browser sessions
 
 ### Premium Admin Panel
+
 - Custom-styled admin interface with gradient themes
 - Modern, intuitive design
 - Enhanced user experience with smooth animations
 - Fully responsive admin dashboard
 
 ### Database Models
+
 - **Category**: Product categories
 - **Product**: Shoe products with details
 - **Order**: Customer orders
@@ -232,32 +244,39 @@ myfirstapp_django/
 ## Troubleshooting
 
 ### Database Connection Error
+
 - Ensure MySQL server is running
 - Verify database credentials in settings.py
 - Make sure the database exists
 
 ### Import Error (pymysql)
+
 - Run: `pip install pymysql`
 - Ensure `pymysql` is in requirements.txt
 
 ### Template Not Found
+
 - Ensure templates directory is named `templates` (not `templataes`)
 - Check `TEMPLATES` configuration in settings.py
 
 ### Admin Login Issues
+
 If you're unable to log in to the admin panel:
 
 1. **Reset your password:**
+
    ```bash
    python reset_admin_password.py
    ```
 
 2. **Create a new superuser:**
+
    ```bash
    python manage.py createsuperuser
    ```
 
 3. **Check existing users:**
+
    ```bash
    python fix_admin.py
    ```
@@ -272,4 +291,3 @@ For detailed troubleshooting, see [ADMIN_LOGIN_TROUBLESHOOTING.md](ADMIN_LOGIN_T
 ## License
 
 This project is for educational/demonstration purposes.
-
