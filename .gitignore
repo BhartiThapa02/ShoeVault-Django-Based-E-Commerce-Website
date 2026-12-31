@@ -135,3 +135,6 @@ PRODUCTION_READY.md
 # Screenshot helper script (optional - uncomment if you don't want to track it)
 # take_screenshots.py
 
+
+# Tailwind build tools
+node_modules/

@@ -1,156 +1,86 @@
 {% extends 'shop/base.html' %}
+{% load shop_tags %}
 
 {% block title %}{{ product.name }} - ShoeVault{% endblock %}
+{% block description %}{{ product.description|truncatechars:155 }}{% endblock %}
 
 {% block content %}
-<section class="max-w-7xl mx-auto px-4 py-12">
-    <a href="{% url 'home' %}" class="inline-flex items-center text-blue-600 hover:text-blue-700 font-semibold mb-8">
-        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-        </svg>
-        Back to Shop
-    </a>
-    
-    <div class="bg-white rounded-2xl sm:rounded-3xl shadow-premium overflow-hidden">
-        <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
-            <!-- Product Image -->
-            <div class="p-4 sm:p-6 md:p-8">
-                <img src="{{ product.image_url }}" alt="{{ product.name }}" class="w-full h-64 sm:h-80 md:h-96 object-cover rounded-xl sm:rounded-2xl shadow-lg">
+<div class="wrap pt-6">
+    <nav aria-label="Breadcrumb" class="text-sm text-stone">
+        <ol class="flex flex-wrap items-center gap-x-2">
+            <li><a href="{% url 'shop' %}" class="inline-block py-2 hover:underline">All shoes</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="{% url 'shop' %}?category={{ product.category.slug }}" class="inline-block py-2 hover:underline">{{ product.category.name }}</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="py-2 text-black">{{ product.name }}</li>
+        </ol>
+    </nav>
+
+    <div class="mt-4 grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+        <!-- Photos -->
+        <div class="flex min-w-0 flex-col {% if product.gallery|length > 1 %}sm:grid sm:grid-cols-[5.5rem_1fr] sm:items-start sm:gap-4{% endif %}" data-gallery>
+            {% if product.gallery|length > 1 %}
+            <div class="order-last mt-3 flex gap-3 overflow-x-auto sm:order-first sm:mt-0 sm:flex-col">
+                {% for image in product.gallery %}
+                <button type="button" data-photo="{{ image }}" aria-label="Show photo {{ forloop.counter }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" class="w-20 shrink-0 border-2 border-transparent aria-pressed:border-black sm:w-full">
+                    <img src="{{ image }}" alt="" width="88" height="88" class="aspect-square w-full bg-mist object-cover">
+                </button>
+                {% endfor %}
             </div>
-            
-            <!-- Product Info -->
-            <div class="p-4 sm:p-6 md:p-8">
-                <span class="inline-block bg-blue-100 text-blue-800 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold mb-3 sm:mb-4">
-                    {{ product.category.name }}
-                </span>
-                
-                <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4">{{ product.name }}</h1>
-                
-                <div class="flex items-center mb-4 sm:mb-6">
-                    <div class="flex text-yellow-400">
-                        {% for i in "12345" %}
-                        <svg class="w-4 h-4 sm:w-5 sm:h-5 fill-current" viewBox="0 0 20 20">
-                            <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
-                        </svg>
+            {% endif %}
+            <img src="{{ product.image_url }}" alt="{{ product.name }}" width="1000" height="1000" fetchpriority="high" data-main-photo class="aspect-square w-full bg-mist object-cover">
+        </div>
+
+        <!-- Details -->
+        <div class="lg:sticky lg:top-36 lg:self-start">
+            {% if product.brand %}<a href="{% url 'shop' %}?brand={{ product.brand|urlencode }}" class="font-semibold text-stone hover:underline">{{ product.brand }}</a>{% endif %}
+            <h1 class="heading mt-1 text-3xl sm:text-5xl">{{ product.name }}</h1>
+            <p class="mt-4 flex items-center gap-2"><span class="stars" style="--fill: {{ product.rating_percent }}%" aria-hidden="true">★★★★★</span><span class="font-semibold tabular-nums"><span class="sr-only">Rated </span>{{ product.rating }}<span class="sr-only"> out of 5</span></span></p>
+
+            <p class="mt-5 flex flex-wrap items-baseline gap-x-3 text-2xl font-bold tabular-nums sm:text-3xl">{{ product.price|inr }}
+                {% if product.on_sale %}<s class="text-lg font-normal text-stone"><span class="sr-only">Original price </span>{{ product.compare_at_price|inr }}</s><span class="bg-orange px-2 py-0.5 text-base">{{ product.discount_percent }}% off</span>{% endif %}
+            </p>
+            <p class="mt-1 text-sm text-stone">Tax included. {% if product.price >= free_shipping_from %}Free delivery.{% else %}Delivery {{ shipping_fee|inr }}, free from {{ free_shipping_from|inr }}.{% endif %}</p>
+
+            <p class="mt-6 max-w-prose text-lg leading-relaxed">{{ product.description }}</p>
+
+            {% if product.stock > 0 %}
+            <form method="post" action="{% url 'add_to_cart' product.id %}" data-cart-form class="mt-8">
+                {% csrf_token %}
+                {% if product.size_list %}
+                <fieldset>
+                    <legend class="float-left font-bold leading-[2.75rem]">UK size</legend>
+                    <button type="button" data-open="size-guide" class="float-right min-h-[2.75rem] font-semibold underline underline-offset-4">Size guide</button>
+                    <div class="clear-both flex flex-wrap gap-2 pt-1">
+                        {% for s in product.size_list %}
+                        <label><input type="radio" name="size" value="{{ s.size }}" data-stock="{{ s.stock }}" class="peer sr-only" required {% if not s.stock %}disabled{% endif %}><span class="chip h-12 min-w-[3.5rem]">{{ s.size }}{% if not s.stock %}<span class="sr-only"> sold out</span>{% endif %}</span></label>
                         {% endfor %}
                     </div>
-                    <span class="ml-2 sm:ml-3 text-gray-600 font-medium text-sm sm:text-base">({{ product.rating }} rating)</span>
-                </div>
-                
-                <p class="text-gray-700 text-sm sm:text-base md:text-lg mb-6 sm:mb-8 leading-relaxed">{{ product.description }}</p>
-                
-                <div class="mb-6 sm:mb-8">
-                    <span class="text-3xl sm:text-4xl md:text-5xl font-bold gradient-bg bg-clip-text text-transparent">₹{{ product.price }}</span>
-                    <span class="text-gray-400 text-lg sm:text-xl ml-2 sm:ml-3 line-through">₹{{ product.price|add:"3000" }}</span>
-                </div>
-                
-                <div class="bg-gray-50 rounded-xl sm:rounded-2xl p-4 sm:p-6 mb-6 sm:mb-8">
-                    <h3 class="font-bold text-base sm:text-lg mb-3 sm:mb-4">Product Features:</h3>
-                    <ul class="space-y-2 sm:space-y-3">
-                        <li class="flex items-start">
-                            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-green-500 mr-2 sm:mr-3 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                            </svg>
-                            <span class="text-gray-700 text-sm sm:text-base">Premium quality materials for durability</span>
-                        </li>
-                        <li class="flex items-start">
-                            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-green-500 mr-2 sm:mr-3 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                            </svg>
-                            <span class="text-gray-700 text-sm sm:text-base">Comfortable fit for all-day wear</span>
-                        </li>
-                        <li class="flex items-start">
-                            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-green-500 mr-2 sm:mr-3 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                            </svg>
-                            <span class="text-gray-700 text-sm sm:text-base">Stylish design for any occasion</span>
-                        </li>
-                        <li class="flex items-start">
-                            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-green-500 mr-2 sm:mr-3 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                            </svg>
-                            <span class="text-gray-700 text-sm sm:text-base">Perfect for {{ product.category.name|lower }} activities</span>
-                        </li>
-                    </ul>
-                </div>
-                
-                <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
-                    <button type="button" onclick="addToCartLocalStorage({{ product.id }}, '{{ product.name|escapejs }}', '{{ product.price }}', '{{ product.image_url|escapejs }}', '{{ product.slug|escapejs }}')" class="w-full sm:flex-1 gradient-bg text-white py-3 sm:py-4 rounded-xl font-bold text-base sm:text-lg hover:opacity-90 transition-all shadow-lg">
-                        Add to Cart
-                    </button>
-                </div>
-                
-                <div class="mt-4 sm:mt-6 p-3 sm:p-4 bg-blue-50 rounded-xl">
-                    <div class="flex items-center">
-                        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-blue-600 mr-2 sm:mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                        </svg>
-                        <div>
-                            <p class="font-semibold text-blue-900 text-sm sm:text-base">Cash on Delivery Available</p>
-                            <p class="text-xs sm:text-sm text-blue-700">Pay when you receive your order</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                </fieldset>
+                {% endif %}
+                <p data-stock-note role="status" class="mt-3 min-h-[1.5rem] font-medium">{% if product.size_list %}Choose a size to see if it is in stock.{% elif product.stock <= 5 %}Only {{ product.stock }} left in stock.{% else %}In stock.{% endif %}</p>
+                <button class="btn btn-dark mt-3 min-h-[3.5rem] w-full text-lg">Add to cart</button>
+            </form>
+            {% else %}
+            <p class="mt-8 border-l-[6px] border-orange bg-mist px-4 py-3 text-lg font-bold">Sold out</p>
+            {% endif %}
+
+            <dl class="mt-8 divide-y divide-line border-y border-line">
+                <div class="py-4"><dt class="font-bold">Delivery</dt><dd class="mt-1 text-stone">3 to 5 business days. <a href="{% url 'shipping_info' %}" class="underline">Shipping details</a></dd></div>
+                <div class="py-4"><dt class="font-bold">Cash on Delivery</dt><dd class="mt-1 text-stone">Pay when your shoes arrive.</dd></div>
+                <div class="py-4"><dt class="font-bold">{% if product.on_sale %}Sale item{% else %}30-day returns{% endif %}</dt><dd class="mt-1 text-stone">{% if product.on_sale %}Sale items can be returned only if they are defective.{% else %}Unworn, in the original box. Exchanges are free.{% endif %} <a href="{% url 'returns' %}" class="underline">Returns policy</a></dd></div>
+            </dl>
         </div>
     </div>
-    
-    <!-- Related Products -->
+
     {% if related_products %}
-    <section class="mt-16">
-        <h2 class="text-3xl font-bold mb-8">You May Also Like</h2>
-        <div class="grid md:grid-cols-3 gap-6">
-            {% for related in related_products %}
-            <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all hover-scale">
-                <img src="{{ related.image_url }}" alt="{{ related.name }}" class="w-full h-48 object-cover">
-                <div class="p-6">
-                    <h3 class="font-bold text-lg mb-2">{{ related.name }}</h3>
-                    <p class="text-2xl font-bold text-blue-600 mb-4">₹{{ related.price }}</p>
-                    <a href="{% url 'product_detail' related.slug %}" class="block text-center gradient-bg text-white py-2 rounded-lg font-semibold hover:opacity-90 transition-all">
-                        View Details
-                    </a>
-                </div>
-            </div>
-            {% endfor %}
+    <section class="pt-24">
+        <h2 class="heading text-3xl sm:text-4xl">You may also like</h2>
+        <div class="product-grid mt-8">
+            {% for product in related_products %}{% include 'shop/partials/product_card.html' %}{% endfor %}
         </div>
     </section>
     {% endif %}
-</section>
-{% endblock %}
-
-{% block extra_js %}
-<script>
-    // Add to cart with localStorage sync
-    function addToCartLocalStorage(productId, name, price, imageUrl, slug) {
-        const cart = CartStorage.getCart();
-        const productIdStr = productId.toString();
-        
-        if (cart[productIdStr]) {
-            cart[productIdStr].quantity += 1;
-        } else {
-            cart[productIdStr] = {
-                name: name,
-                price: price,
-                quantity: 1,
-                image_url: imageUrl,
-                slug: slug
-            };
-        }
-        
-        CartStorage.saveCart(cart);
-        
-        // Also sync with server
-        fetch('/add-to-cart/' + productId + '/', {
-            method: 'POST',
-            headers: {
-                'X-CSRFToken': CartStorage.getCsrfToken(),
-                'X-Requested-With': 'XMLHttpRequest'
-            }
-        }).then(() => {
-            CartStorage.syncWithServer();
-            // Show success message
-            alert(name + ' added to cart!');
-        });
-    }
-</script>
+</div>
+{% include 'shop/partials/size_guide.html' %}
 {% endblock %}

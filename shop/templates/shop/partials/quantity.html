@@ -1,0 +1,12 @@
+<form method="post" action="{% url 'update_cart' %}" {% if ajax %}data-cart-form{% endif %} class="inline-flex items-center border border-stone">
+    {% csrf_token %}
+    <input type="hidden" name="key" value="{{ line.key }}">
+    <button name="action" value="decrease" class="flex h-11 w-11 items-center justify-center hover:bg-mist" aria-label="One less {{ line.product.name }}">{% include 'shop/partials/icon.html' with name='minus' class='h-4 w-4' %}</button>
+    <span class="min-w-[1.75rem] text-center font-bold tabular-nums"><span class="sr-only">Quantity </span>{{ line.quantity }}</span>
+    <button name="action" value="increase" class="flex h-11 w-11 items-center justify-center hover:bg-mist disabled:cursor-not-allowed disabled:text-line" aria-label="One more {{ line.product.name }}" {% if not line.can_add_more %}disabled{% endif %}>{% include 'shop/partials/icon.html' with name='plus' class='h-4 w-4' %}</button>
+</form>
+<form method="post" action="{% url 'update_cart' %}" {% if ajax %}data-cart-form{% endif %}>
+    {% csrf_token %}
+    <input type="hidden" name="key" value="{{ line.key }}">
+    <button name="action" value="remove" class="min-h-[2.75rem] px-1 text-sm font-semibold underline underline-offset-4" aria-label="Remove {{ line.product.name }}">Remove</button>
+</form>

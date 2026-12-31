@@ -1,353 +1,138 @@
-<!DOCTYPE html>
+{% load static shop_tags %}<!DOCTYPE html>
 <html lang="en">
-{% load static %}
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}ShoeVault - Premium Footwear{% endblock %}</title>
-     <link rel="icon" type="image/x-icon" href="{% static 'shoe_icon.jpg' %}">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-
-        * {
-            font-family: 'Inter', sans-serif;
-        }
-
-        .gradient-bg {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        }
-
-        .hover-scale {
-            transition: transform 0.3s ease;
-        }
-
-        .hover-scale:hover {
-            transform: scale(1.05);
-        }
-
-        .shadow-premium {
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
-        }
-
-        @media (max-width: 640px) {
-            .shadow-premium {
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-            }
-        }
-
-        img {
-            max-width: 100%;
-            height: auto;
-        }
-
-        .responsive-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1.2rem;
-        }
-
-        /* Mobile responsiveness improvements */
-        @media (max-width: 640px) {
-            .text-3xl {
-                font-size: 1.875rem;
-            }
-
-            .text-4xl {
-                font-size: 2.25rem;
-            }
-
-            .text-5xl {
-                font-size: 3rem;
-            }
-        }
-
-        /* Smooth scrolling */
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* Better touch targets for mobile */
-        @media (max-width: 768px) {
-
-            button,
-            a {
-                min-height: 44px;
-                min-width: 44px;
-            }
-        }
-    </style>
+    <title>{% block title %}ShoeVault - Sneakers, boots and sports shoes{% endblock %}</title>
+    <meta name="description" content="{% block description %}Shop Nike, Adidas, Jordan, Puma and more at ShoeVault. Cash on Delivery across India and 30-day returns.{% endblock %}">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" type="image/jpeg" href="{% static 'shoe_icon.jpg' %}">
+    <link rel="preload" href="{% static 'fonts/archivo-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    <script src="{% static 'js/shop.js' %}" defer></script>
 </head>
 
-<body class="bg-gray-50">
-    <!-- Header -->
-    <header class="bg-white shadow-md sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <a href="{% url 'home' %}"
-                    class="text-2xl sm:text-3xl font-bold gradient-bg bg-clip-text text-transparent">
-                    ShoeVault
-                </a>
+<body class="flex min-h-dvh flex-col">
+    <a href="#main" class="sr-only z-50 bg-orange px-4 py-3 font-bold focus:not-sr-only focus:fixed focus:left-2 focus:top-2">Skip to content</a>
 
-                <!-- Desktop Navigation -->
-                <nav class="hidden lg:flex items-center space-x-6">
-                    <a href="{% url 'home' %}"
-                        class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Home</a>
-                    <a href="{% url 'shop' %}"
-                        class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Shop</a>
-                    <a href="{% url 'about_us' %}"
-                        class="text-gray-700 hover:text-blue-600 font-medium transition-colors">About Us</a>
-                    <a href="{% url 'contact' %}"
-                        class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Contact</a>
-                    <a href="{% url 'cart' %}" class="relative">
-                        <svg class="w-6 h-6 text-gray-700 hover:text-blue-600" fill="none" stroke="currentColor"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z">
-                            </path>
-                        </svg>
-                        <span
-                            class="cart-count-badge absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold"
-                            style="display: {% if cart_count > 0 %}flex{% else %}none{% endif %};">
-                            {{ cart_count }}
-                        </span>
-                    </a>
-                </nav>
+    <p class="bg-black px-4 py-2 text-center text-sm font-medium text-white">Free delivery on orders of {{ free_shipping_from|inr }} or more</p>
 
-                <!-- Mobile menu button -->
-                <button id="mobile-menu-button"
-                    class="lg:hidden p-2 rounded-md text-gray-700 hover:text-blue-600 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500">
-                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
+    <!-- Header. On the homepage it lies on top of the hero photo and turns solid when you scroll. -->
+    <header class="site-header {% block header_class %}{% endblock %}">
+        <div class="wrap flex h-16 items-center gap-2 lg:grid lg:h-[4.5rem] lg:grid-cols-[1fr_auto_1fr]">
+            <button type="button" class="icon-btn -ml-2 lg:hidden" data-open="menu" aria-label="Open menu">
+                {% include 'shop/partials/icon.html' with name='menu' %}
+            </button>
+            <form action="{% url 'shop' %}" role="search" class="hidden w-60 items-center border-b-2 border-current lg:flex">
+                <input type="search" name="q" value="{{ query }}" placeholder="Search shoes" aria-label="Search shoes" class="h-10 w-full bg-transparent placeholder:text-current">
+                <button class="icon-btn h-10" aria-label="Search">{% include 'shop/partials/icon.html' with name='search' %}</button>
+            </form>
+            <a href="{% url 'home' %}" class="display text-xl sm:text-2xl lg:text-[2rem]">ShoeVault</a>
+            <div class="ml-auto flex">
+                <button type="button" class="icon-btn lg:hidden" data-open="menu" data-focus="menu-search" aria-label="Search">
+                    {% include 'shop/partials/icon.html' with name='search' %}
                 </button>
-            </div>
-        </div>
-
-        <!-- Mobile Navigation Menu -->
-        <div id="mobile-menu" class="hidden lg:hidden border-t border-gray-200 bg-white">
-            <div class="px-2 pt-2 pb-3 space-y-1">
-                <a href="{% url 'home' %}"
-                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Home</a>
-                <a href="{% url 'shop' %}"
-                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Shop</a>
-                <a href="{% url 'about_us' %}"
-                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">About
-                    Us</a>
-                <a href="{% url 'contact' %}"
-                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Contact</a>
-                <a href="{% url 'cart' %}"
-                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors flex items-center">
-                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z">
-                        </path>
-                    </svg>
-                    Cart
-                    {% if cart_count > 0 %}
-                    <span class="ml-2 bg-red-500 text-white text-xs rounded-full px-2 py-0.5 font-bold">{{ cart_count
-                        }}</span>
-                    {% endif %}
+                <a href="{% url 'cart' %}" class="icon-btn -mr-2" {% block cart_link %}data-open="cart-drawer"{% endblock %}>
+                    {% include 'shop/partials/icon.html' with name='bag' %}
+                    <span class="sr-only">Cart, items:</span>
+                    <span data-cart-count class="absolute right-0 top-0.5 min-w-[1.25rem] bg-orange px-1 text-center text-xs font-bold leading-5 text-black" {% if not cart.count %}hidden{% endif %}>{{ cart.count }}</span>
                 </a>
             </div>
         </div>
+        <nav class="wrap hidden h-12 items-center justify-center gap-x-10 pb-2 text-[0.95rem] font-bold uppercase xl:gap-x-14 lg:flex" aria-label="Main">
+            <a href="{% url 'shop' %}" class="nav-link">All shoes</a>
+            {% for item in nav_categories %}
+            <a href="{% url 'shop' %}?category={{ item.slug }}" class="nav-link">{{ item.name }}</a>
+            {% endfor %}
+            <a href="{% url 'about_us' %}" class="nav-link">About us</a>
+            <a href="{% url 'contact' %}" class="nav-link">Contact</a>
+        </nav>
     </header>
 
-    <!-- Messages -->
-    {% if messages %}
-    <div class="max-w-7xl mx-auto px-4 py-4">
-        {% for message in messages %}
-        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-4" role="alert">
-            <span class="block sm:inline">{{ message }}</span>
+    <!-- Mobile menu -->
+    <dialog id="menu" class="panel panel-left" aria-label="Menu">
+        <div class="flex h-full flex-col overflow-y-auto p-5">
+            <div class="flex items-center justify-between">
+                <span class="heading text-xl">ShoeVault</span>
+                <button type="button" class="icon-btn -mr-2" data-close aria-label="Close menu">{% include 'shop/partials/icon.html' with name='close' %}</button>
+            </div>
+            <form action="{% url 'shop' %}" role="search" class="mt-5 flex items-center border-b-2 border-black">
+                <input id="menu-search" type="search" name="q" value="{{ query }}" placeholder="Search shoes" aria-label="Search shoes" class="h-12 w-full bg-transparent text-lg placeholder:text-stone">
+                <button class="icon-btn" aria-label="Search">{% include 'shop/partials/icon.html' with name='search' %}</button>
+            </form>
+            <nav class="mt-6 flex flex-col" aria-label="Mobile">
+                <a href="{% url 'shop' %}" class="heading py-2.5 text-3xl">All shoes</a>
+                {% for item in nav_categories %}
+                <a href="{% url 'shop' %}?category={{ item.slug }}" class="heading py-2.5 text-3xl">{{ item.name }}</a>
+                {% endfor %}
+                <a href="{% url 'about_us' %}" class="mt-6 border-t border-line py-3 pt-6 font-semibold">About us</a>
+                <a href="{% url 'contact' %}" class="py-3 font-semibold">Contact</a>
+                <a href="{% url 'shipping_info' %}" class="py-3 font-semibold">Shipping</a>
+                <a href="{% url 'returns' %}" class="py-3 font-semibold">Returns</a>
+                <a href="{% url 'faq' %}" class="py-3 font-semibold">FAQ</a>
+            </nav>
         </div>
-        {% endfor %}
-    </div>
-    {% endif %}
+    </dialog>
 
-    <!-- Main Content -->
-    <main>
+    <!-- Slide-in cart -->
+    <dialog id="cart-drawer" class="panel panel-right" aria-label="Your cart">
+        <div data-cart-drawer class="h-full">{% include 'shop/partials/cart_drawer.html' %}</div>
+    </dialog>
+
+    <!-- Messages -->
+    <div data-messages role="status" aria-live="polite" class="wrap space-y-2 empty:hidden">{% for message in messages %}
+        <div class="mt-4 flex items-start justify-between gap-4 border-l-[6px] bg-mist py-1 pl-4 font-medium {% if message.level_tag == 'error' %}border-red{% else %}border-orange{% endif %}">
+            <span class="py-2">{{ message }}</span>
+            <button type="button" class="icon-btn" data-dismiss aria-label="Dismiss message">{% include 'shop/partials/icon.html' with name='close' %}</button>
+        </div>{% endfor %}</div>
+
+    <main id="main" class="flex-1">
         {% block content %}{% endblock %}
     </main>
 
     <!-- Footer -->
-    <footer class="gradient-bg text-white mt-16">
-        <div class="max-w-7xl mx-auto px-4 py-12">
-            <div class="grid md:grid-cols-4 gap-8">
-                <div>
-                    <h3 class="text-2xl font-bold mb-4">ShoeVault</h3>
-                    <p class="text-gray-200">Premium footwear for every occasion.</p>
-                </div>
-                <div>
-                    <h4 class="font-semibold mb-4">Quick Links</h4>
-                    <ul class="space-y-2">
-                        <li><a href="{% url 'home' %}" class="text-gray-200 hover:text-white transition-colors">Home</a>
-                        </li>
-                        <li><a href="{% url 'shop' %}" class="text-gray-200 hover:text-white transition-colors">Shop</a>
-                        </li>
-                        <li><a href="{% url 'about_us' %}"
-                                class="text-gray-200 hover:text-white transition-colors">About Us</a></li>
-                        <li><a href="{% url 'contact' %}"
-                                class="text-gray-200 hover:text-white transition-colors">Contact</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-semibold mb-4">Customer Service</h4>
-                    <ul class="space-y-2">
-                        <li><a href="{% url 'shipping_info' %}"
-                                class="text-gray-200 hover:text-white transition-colors">Shipping Info</a></li>
-                        <li><a href="{% url 'returns' %}"
-                                class="text-gray-200 hover:text-white transition-colors">Returns</a></li>
-                        <li><a href="{% url 'faq' %}" class="text-gray-200 hover:text-white transition-colors">FAQ</a>
-                        </li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-semibold mb-4">Contact</h4>
-                    <p class="text-gray-200">Email: info@shoevault.com</p>
-                    <p class="text-gray-200">Phone: +91 9876543210</p>
-                </div>
+    <footer class="{% block footer_space %}mt-24{% endblock %} bg-black text-white">
+        <div class="wrap grid gap-x-8 gap-y-10 py-16 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1.3fr]">
+            <div>
+                <p class="heading text-3xl">ShoeVault</p>
+                <p class="mt-4 max-w-xs text-line">Sneakers, boots and sports shoes from the brands you already love.</p>
             </div>
-            <div class="border-t border-white/20 mt-8 pt-8 text-center text-gray-200">
-                <p>&copy; 2024 ShoeVault. All rights reserved.</p>
+            <div>
+                <h2 class="font-bold">Shop</h2>
+                <ul class="mt-3">
+                    <li><a href="{% url 'shop' %}" class="inline-block py-1.5 text-line hover:text-orange">All shoes</a></li>
+                    {% for item in nav_categories %}
+                    <li><a href="{% url 'shop' %}?category={{ item.slug }}" class="inline-block py-1.5 text-line hover:text-orange">{{ item.name }}</a></li>
+                    {% endfor %}
+                </ul>
             </div>
+            <div>
+                <h2 class="font-bold">Help</h2>
+                <ul class="mt-3">
+                    <li><a href="{% url 'shipping_info' %}" class="inline-block py-1.5 text-line hover:text-orange">Shipping</a></li>
+                    <li><a href="{% url 'returns' %}" class="inline-block py-1.5 text-line hover:text-orange">Returns</a></li>
+                    <li><a href="{% url 'faq' %}" class="inline-block py-1.5 text-line hover:text-orange">FAQ</a></li>
+                    <li><a href="{% url 'contact' %}" class="inline-block py-1.5 text-line hover:text-orange">Contact</a></li>
+                    <li><a href="{% url 'about_us' %}" class="inline-block py-1.5 text-line hover:text-orange">About us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="font-bold">Talk to us</h2>
+                <ul class="mt-3">
+                    <li><a href="mailto:info@shoevault.com" class="inline-block py-1.5 text-line hover:text-orange">info@shoevault.com</a></li>
+                    <li><a href="tel:+919876543210" class="inline-block py-1.5 text-line hover:text-orange">+91 98765 43210</a></li>
+                </ul>
+                <p class="mt-3 text-line">Monday to Friday, 9 AM to 8 PM<br>Saturday, 10 AM to 6 PM</p>
+            </div>
+        </div>
+        <div class="wrap text-sm text-line">
+            <p class="border-t border-stone py-6">&copy; {% now "Y" %} ShoeVault. All rights reserved. Brand names and logos belong to their owners.</p>
         </div>
     </footer>
 
-    <!-- Cart localStorage Management Script -->
-    <script>
-        // Cart localStorage Management
-        const CartStorage = {
-            STORAGE_KEY: 'shoevault_cart',
-
-            // Get cart from localStorage
-            getCart: function () {
-                try {
-                    const cart = localStorage.getItem(this.STORAGE_KEY);
-                    return cart ? JSON.parse(cart) : {};
-                } catch (e) {
-                    console.error('Error reading cart from localStorage:', e);
-                    return {};
-                }
-            },
-
-            // Save cart to localStorage
-            saveCart: function (cart) {
-                try {
-                    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(cart));
-                    this.updateCartCount();
-                } catch (e) {
-                    console.error('Error saving cart to localStorage:', e);
-                }
-            },
-
-            // Sync localStorage cart with server session
-            syncWithServer: async function () {
-                try {
-                    const localCart = this.getCart();
-                    const response = await fetch('/api/sync-cart/', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-CSRFToken': this.getCsrfToken()
-                        },
-                        body: JSON.stringify({ cart: localCart })
-                    });
-
-                    if (response.ok) {
-                        const data = await response.json();
-                        // Update localStorage with server response if needed
-                        if (data.updated_cart) {
-                            this.saveCart(data.updated_cart);
-                        }
-                    }
-                } catch (e) {
-                    console.error('Error syncing cart with server:', e);
-                }
-            },
-
-            // Update cart count badge
-            updateCartCount: function () {
-                const cart = this.getCart();
-                let count = 0;
-                for (const item in cart) {
-                    count += cart[item].quantity || 0;
-                }
-
-                // Update cart count in header
-                const cartBadge = document.querySelector('.cart-count-badge');
-                if (cartBadge) {
-                    if (count > 0) {
-                        cartBadge.textContent = count;
-                        cartBadge.style.display = 'flex';
-                    } else {
-                        cartBadge.style.display = 'none';
-                    }
-                }
-            },
-
-            // Get CSRF token
-            getCsrfToken: function () {
-                const cookies = document.cookie.split(';');
-                for (let cookie of cookies) {
-                    const [name, value] = cookie.trim().split('=');
-                    if (name === 'csrftoken') {
-                        return value;
-                    }
-                }
-                return '';
-            }
-        };
-
-        // Initialize cart on page load
-        document.addEventListener('DOMContentLoaded', function () {
-            // Update cart count from localStorage
-            CartStorage.updateCartCount();
-
-            // Sync with server every 30 seconds (less frequent to reduce load)
-            setInterval(() => {
-                CartStorage.syncWithServer();
-            }, 30000);
-
-            // Sync on page visibility change
-            document.addEventListener('visibilitychange', function () {
-                if (!document.hidden) {
-                    CartStorage.syncWithServer();
-                }
-            });
-        });
-
-        // Listen for storage events (for multi-tab sync)
-        window.addEventListener('storage', function (e) {
-            if (e.key === CartStorage.STORAGE_KEY) {
-                CartStorage.updateCartCount();
-            }
-        });
-
-        // Mobile menu toggle
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-
-        if (mobileMenuButton && mobileMenu) {
-            mobileMenuButton.addEventListener('click', function () {
-                mobileMenu.classList.toggle('hidden');
-            });
-        }
-
-        // Ensure localStorage keys exist
-        if (!localStorage.getItem(CartStorage.STORAGE_KEY)) {
-            CartStorage.saveCart({});
-        } else {
-            CartStorage.updateCartCount();
-        }
-
-        if (!localStorage.getItem('shoevault_last_order')) {
-            localStorage.setItem('shoevault_last_order', JSON.stringify({}));
-        }
-    </script>
-
-    {% block extra_js %}{% endblock %}
+    {{ cart.as_dict|json_script:"cart-data" }}
+    <script id="cart-known" type="application/json">{{ cart_known|yesno:"true,false" }}</script>
 </body>
-
 </html>

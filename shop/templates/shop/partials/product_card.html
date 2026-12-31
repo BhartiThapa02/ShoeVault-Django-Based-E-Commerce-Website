@@ -1,0 +1,46 @@
+{% load shop_tags %}
+<article class="product-card group" data-card>
+    <div class="relative overflow-hidden bg-mist">
+        <a href="{% url 'product_detail' product.slug %}" tabindex="-1" aria-hidden="true">
+            <img src="{{ product.image_url }}" alt="" width="600" height="600" loading="lazy" class="aspect-square w-full object-cover">
+        </a>
+        {% if product.stock <= 0 %}
+        <span class="absolute left-0 top-0 bg-white px-3 py-1.5 text-sm font-bold">Sold out</span>
+        {% elif product.on_sale %}
+        <span class="absolute left-0 top-0 bg-orange px-3 py-1.5 text-sm font-bold">{{ product.discount_percent }}% off</span>
+        {% endif %}
+        {% if product.size_list and product.stock > 0 %}
+        <form method="post" action="{% url 'add_to_cart' product.id %}" data-cart-form data-sizes hidden class="absolute inset-x-0 bottom-0 bg-white p-3">
+            {% csrf_token %}
+            <fieldset>
+                <legend class="mb-2 text-sm font-bold">Choose your UK size</legend>
+                <div class="flex flex-wrap gap-1.5">
+                    {% for s in product.size_list %}
+                    <button name="size" value="{{ s.size }}" class="chip" {% if not s.stock %}disabled{% endif %} aria-label="Add UK size {{ s.size }} to cart">{{ s.size }}</button>
+                    {% endfor %}
+                </div>
+            </fieldset>
+        </form>
+        {% endif %}
+    </div>
+    <h3 class="pt-4 text-base font-bold leading-snug sm:text-lg">
+        <a href="{% url 'product_detail' product.slug %}" class="hover:underline">{{ product.name }}</a>
+    </h3>
+    <p class="line-clamp-2 pt-1 text-sm leading-snug text-stone">{{ product.description }}</p>
+    <div class="flex flex-wrap items-baseline justify-between gap-x-3 pt-3">
+        <p class="font-bold tabular-nums sm:text-lg">{{ product.price|inr }}{% if product.on_sale %} <s class="ml-1 text-sm font-normal text-stone"><span class="sr-only">Original price </span>{{ product.compare_at_price|inr }}</s>{% endif %}</p>
+        <p class="text-sm font-semibold tabular-nums"><span class="sr-only">Rated </span><span aria-hidden="true">★</span> {{ product.rating }}</p>
+    </div>
+    <div class="pt-3">
+        {% if product.stock <= 0 %}
+        <a href="{% url 'product_detail' product.slug %}" class="btn btn-line w-full px-3">View shoe</a>
+        {% elif product.size_list %}
+        <a href="{% url 'product_detail' product.slug %}" class="btn btn-line w-full px-3" data-show-sizes role="button" aria-label="Add {{ product.name }} to cart">Add to cart</a>
+        {% else %}
+        <form method="post" action="{% url 'add_to_cart' product.id %}" data-cart-form>
+            {% csrf_token %}
+            <button class="btn btn-line w-full px-3" aria-label="Add {{ product.name }} to cart">Add to cart</button>
+        </form>
+        {% endif %}
+    </div>
+</article>

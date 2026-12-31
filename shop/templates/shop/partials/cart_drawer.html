@@ -1,0 +1,35 @@
+{% load shop_tags %}
+<div class="flex h-full flex-col">
+    <div class="flex items-center justify-between border-b border-line p-5">
+        <h2 class="heading text-2xl">Your cart</h2>
+        <button type="button" class="icon-btn -mr-2" data-close aria-label="Close cart">{% include 'shop/partials/icon.html' with name='close' %}</button>
+    </div>
+    <p data-drawer-error role="alert" class="bg-red px-5 py-3 font-semibold text-white" hidden></p>
+    {% if cart.lines %}
+    <ul class="flex-1 divide-y divide-line overflow-y-auto px-5">
+        {% for line in cart.lines %}
+        <li class="flex gap-4 py-5">
+            <a href="{% url 'product_detail' line.product.slug %}" class="shrink-0" tabindex="-1" aria-hidden="true"><img src="{{ line.product.image_url }}" alt="" width="96" height="96" class="h-24 w-24 bg-mist object-cover"></a>
+            <div class="min-w-0 flex-1">
+                <div class="flex justify-between gap-3">
+                    <a href="{% url 'product_detail' line.product.slug %}" class="font-bold leading-snug hover:underline">{{ line.product.name }}</a>
+                    <span class="font-bold tabular-nums">{{ line.total|inr }}</span>
+                </div>
+                {% if line.size %}<p class="mt-0.5 text-sm text-stone">UK size {{ line.size }}</p>{% endif %}
+                <div class="mt-3 flex items-center gap-4">{% include 'shop/partials/quantity.html' with ajax=True %}</div>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+    <div class="border-t border-line p-5">
+        {% include 'shop/partials/totals.html' %}
+        <a href="{% url 'checkout' %}" class="btn btn-dark mt-5 w-full">Check out</a>
+        <a href="{% url 'cart' %}" class="btn btn-line mt-2 w-full">View cart</a>
+    </div>
+    {% else %}
+    <div class="p-5">
+        <p class="text-lg">Your cart is empty.</p>
+        <a href="{% url 'shop' %}" class="btn btn-dark mt-5">Shop all shoes</a>
+    </div>
+    {% endif %}
+</div>

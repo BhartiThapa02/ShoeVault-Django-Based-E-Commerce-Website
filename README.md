@@ -9,7 +9,7 @@
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
-![Version](https://img.shields.io/badge/Version-1.0.0-brightgreen?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-2.0.0-brightgreen?style=for-the-badge)
 ![E-commerce](https://img.shields.io/badge/E--Commerce-Platform-FF6B6B?style=for-the-badge&logo=shopping-cart&logoColor=white)
 ![Responsive](https://img.shields.io/badge/Responsive-Design-4ECDC4?style=for-the-badge&logo=responsive-design&logoColor=white)
 ![Frontend](https://img.shields.io/badge/Frontend-TailwindCSS-06B6D4?style=for-the-badge&logo=css3&logoColor=white)
@@ -32,11 +32,17 @@ cd ShoeVault-Django-Based-E-Commerce-Website
 # Install dependencies
 pip install -r requirements.txt
 
+# Settings: copy the example, then add a secret key and your MySQL password
+cp .env.example .env      # Windows: copy .env.example .env
+
 # Setup database (MySQL)
 # Create database: CREATE DATABASE shoevault_db;
 
 # Run migrations
 python manage.py migrate
+
+# Optional: add 12 sample shoes
+python manage.py add_sample_products
 
 # Create superuser
 python manage.py createsuperuser
@@ -82,7 +88,7 @@ _Premium admin interface for managing products and orders_
 ### 📦 Order Confirmation
 
 ![Order](screenshots/order_confirmation.png)
-_Smooth checkout process with order confirmation_
+_Checkout with order confirmation_
 
 </div>
 
@@ -90,12 +96,14 @@ _Smooth checkout process with order confirmation_
 
 ## ✨ Features
 
-- 🎨 **Premium UI/UX Design** - Beautiful, modern interface built with TailwindCSS
-- 🛒 **Dual Storage Cart System** - Cart data stored in both browser localStorage and MySQL database
-- 👨‍💼 **Premium Admin Panel** - Custom-designed admin interface with modern styling
-- 💾 **MySQL Database** - Uses MySQL with PyMySQL for robust data storage
-- 📱 **Responsive Design** - Works seamlessly on all devices
-- ⚡ **Real-time Cart Sync** - Automatic synchronization between localStorage and server session
+- 🎨 **Bold storefront** - Black, white and orange design built with TailwindCSS
+- 👟 **Hero slider** - Full-width photo slides, edited under "Hero slides" in the admin panel
+- 🔎 **Search, sorting and filters** - By category, UK size, price and brand
+- 📏 **Sizes with stock** - Each size has its own stock, plus a size guide
+- 🛒 **Slide-in cart** - Kept in the Django session, with a copy in the browser that refills it when the session expires
+- 📦 **Safe checkout** - Takes stock once, checks the phone number and pincode, and keeps order pages private
+- 👨‍💼 **Admin panel** - Products, sizes, photos, sales, orders and contact messages
+- 📱 **Responsive** - Works on phones, tablets and computers
 
 ## Requirements
 
@@ -125,25 +133,12 @@ _Smooth checkout process with order confirmation_
    CREATE DATABASE shoevault_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
    ```
 
-   Update database credentials in `shoe_store/settings.py` if needed:
-
-   ```python
-   DATABASES = {
-       'default': {
-           'ENGINE': 'django.db.backends.mysql',
-           'NAME': 'shoevault_db',
-           'USER': 'root',
-           'PASSWORD': 'your_password',  # Update this
-           'HOST': 'localhost',
-           'PORT': '3306',
-       }
-   }
-   ```
+   Copy `.env.example` to `.env`, then fill in `SECRET_KEY` and your MySQL details.
+   The `.env` file is ignored by Git, so your passwords stay on your computer.
 
 4. **Run migrations**
 
    ```bash
-   python manage.py makemigrations
    python manage.py migrate
    ```
 
@@ -181,28 +176,44 @@ myfirstapp_django/
 └── requirements.txt        # Python dependencies
 ```
 
-## Key Features Explained
+## Updating from version 1
 
-### Dual Storage Cart System
+Your products, prices and orders are kept.
 
-- Cart items are stored in browser localStorage for instant access
-- Simultaneously synced with Django session for server-side processing
-- Automatic synchronization every 5 seconds
-- Cart persists across browser sessions
+```bash
+mysqldump -u root -p shoevault_db > backup.sql   # backup first
+pip install -r requirements.txt
+python manage.py migrate                          # adds brands and UK sizes 6 to 11
+python manage.py add_sample_products              # optional: corrects the sample photos
+```
 
-### Premium Admin Panel
+Each product's stock is divided between the sizes. Enter your real numbers in the admin panel.
 
-- Custom-styled admin interface with gradient themes
-- Modern, intuitive design
-- Enhanced user experience with smooth animations
-- Fully responsive admin dashboard
+## Changing the design
 
-### Database Models
+The compiled stylesheet is included, so you only need Node.js when you change the design.
 
-- **Category**: Product categories
-- **Product**: Shoe products with details
-- **Order**: Customer orders
-- **OrderItem**: Individual items in orders
+```bash
+npm install
+npm run build     # or: npm run watch
+```
+
+- Colours: `tailwind.config.js`
+- Styles: `shop/styles/site.css` (do not edit `shop/static/css/site.css`, it is generated)
+- Cart and menus: `shop/static/js/shop.js`
+- Delivery fee and free delivery limit: the top of `shop/cart.py`
+
+## Tests
+
+```bash
+python manage.py test shop
+```
+
+## Going live
+
+1. In `.env` set `DEBUG=False`, a new `SECRET_KEY`, `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS`.
+2. Run `python manage.py migrate` and `python manage.py collectstatic`.
+3. Use HTTPS. The site redirects to `https://` when `DEBUG=False`.
 
 ## Usage
 
@@ -213,15 +224,20 @@ myfirstapp_django/
 3. Fill in product details including:
    - Name, description, price
    - Category
-   - Image URL (Unsplash URLs work great)
-   - Stock quantity
+   - Main photo URL and extra photos (Unsplash URLs work great)
+   - UK sizes and the stock of each size
+   - Original price, only for a real sale
    - Rating
+
+### Changing the Homepage Slider (Admin Panel)
+
+Open "Hero slides" to change the photo, headline, button, order and text side. Use wide photos.
 
 ### Shopping Flow
 
 1. Browse products on the homepage
-2. Click "Add to Cart" - items are saved to localStorage and session
-3. View cart at `/cart/`
+2. Click "Add to cart" and choose a UK size
+3. Check the slide-in cart, or open `/cart/`
 4. Proceed to checkout
 5. Fill in shipping details
 6. Place order (Cash on Delivery)
@@ -237,8 +253,8 @@ myfirstapp_django/
 ## Notes
 
 - Make sure MySQL server is running before starting the Django server
-- Update database credentials in settings.py before first run
-- Admin panel styling uses custom CSS in `shop/templates/admin/base_site.html`
+- Update database credentials in `.env` before first run
+- Admin panel styling is in `shop/static/css/admin.css`
 - Cart data syncs automatically between localStorage and server
 
 ## Troubleshooting
@@ -246,7 +262,7 @@ myfirstapp_django/
 ### Database Connection Error
 
 - Ensure MySQL server is running
-- Verify database credentials in settings.py
+- Verify the database details in `.env`
 - Make sure the database exists
 
 ### Import Error (pymysql)

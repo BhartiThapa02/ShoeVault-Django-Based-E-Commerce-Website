@@ -1,0 +1,37 @@
+{% extends 'shop/base.html' %}
+{% load shop_tags %}
+
+{% block title %}Checkout - ShoeVault{% endblock %}
+{% block cart_link %}{% endblock %}
+
+{% block content %}
+<div class="wrap pt-10 sm:pt-14">
+    <h1 class="display text-4xl sm:text-6xl">Checkout</h1>
+    <form method="post" class="mt-10 grid gap-12 lg:grid-cols-[1fr_26rem] lg:gap-20" data-once>
+        {% csrf_token %}
+        <input type="hidden" name="total" value="{{ cart.total }}">
+        <section aria-labelledby="delivery-title">
+            <h2 id="delivery-title" class="heading text-2xl">Where should we deliver?</h2>
+            <div class="mt-6 grid gap-5 sm:grid-cols-2">{% include 'shop/partials/form_fields.html' %}</div>
+        </section>
+        <section class="self-start bg-mist p-6 lg:sticky lg:top-36" aria-labelledby="summary-title">
+            <div class="flex items-baseline justify-between">
+                <h2 id="summary-title" class="heading text-2xl">Your order</h2>
+                <a href="{% url 'cart' %}" class="font-semibold underline underline-offset-4">Edit cart</a>
+            </div>
+            <ul class="my-5 space-y-4 border-b border-line pb-5">
+                {% for line in cart.lines %}
+                <li class="flex gap-4">
+                    <img src="{{ line.product.image_url }}" alt="" width="64" height="64" class="h-16 w-16 bg-white object-cover">
+                    <div class="flex-1"><p class="font-bold leading-snug">{{ line.product.name }}</p><p class="text-sm text-stone">{% if line.size %}UK size {{ line.size }}, {% endif %}quantity {{ line.quantity }}</p></div>
+                    <p class="font-semibold tabular-nums">{{ line.total|inr }}</p>
+                </li>
+                {% endfor %}
+            </ul>
+            {% include 'shop/partials/totals.html' %}
+            <p class="mt-5"><strong>Cash on Delivery.</strong> You pay {{ cart.total|inr }} when your shoes arrive.</p>
+            <button class="btn btn-dark mt-5 min-h-[3.5rem] w-full text-lg">Place order</button>
+        </section>
+    </form>
+</div>
+{% endblock %}

@@ -31,7 +31,7 @@ def check_database():
         print(f"[ERROR] Database connection failed: {e}")
         print("\nPlease check:")
         print("1. MySQL server is running")
-        print("2. Database credentials in settings.py")
+        print("2. Database details in .env")
         print("3. Database 'shoevault_db' exists")
         return False
 
@@ -193,7 +193,7 @@ def main():
     print("Troubleshooting Tips:")
     print("=" * 50)
     print("1. Make sure MySQL server is running")
-    print("2. Verify database credentials in shoe_store/settings.py")
+    print("2. Verify database details in .env")
     print("3. Run migrations: python manage.py migrate")
     print("4. Clear browser cookies if login still fails")
     print("5. Try accessing: http://127.0.0.1:8000/admin/")

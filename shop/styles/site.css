@@ -1,0 +1,96 @@
+/* Source file. Run "npm run build" after editing; it writes shop/static/css/site.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: Archivo;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url('../fonts/archivo-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0;
+}
+@font-face {
+  font-family: Archivo;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url('../fonts/archivo-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+
+@layer base {
+  html { @apply scroll-smooth; }
+  body { @apply bg-white text-black antialiased; }
+  :focus-visible { outline: 3px solid #ff9500; outline-offset: 2px; box-shadow: 0 0 0 2px #000; }
+  dialog::backdrop { background: rgb(0 0 0 / 0.55); }
+  body:has(dialog[open]) { overflow: hidden; }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-10; }
+
+  /* Wide, heavy Archivo: the voice of the shop */
+  .display { font-stretch: 125%; font-weight: 850; letter-spacing: -0.035em; line-height: 0.95; text-wrap: balance; }
+  .heading { font-stretch: 118%; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; text-wrap: balance; }
+
+  .btn { @apply inline-flex min-h-[3rem] cursor-pointer items-center justify-center gap-2 border-2 border-black px-6 py-2.5 text-center font-bold transition-colors; }
+  .btn-dark { @apply bg-black text-white hover:border-orange hover:bg-orange hover:text-black; }
+  .btn-line { @apply bg-transparent text-black hover:bg-black hover:text-white; }
+  .link { @apply font-semibold underline decoration-orange decoration-2 underline-offset-4 hover:bg-orange; }
+  .icon-btn { @apply relative inline-flex h-11 w-11 shrink-0 items-center justify-center hover:bg-mist; }
+
+  .field { @apply block w-full border border-stone bg-white px-3.5 py-3 text-base placeholder:text-stone focus:border-black; }
+  .field[aria-invalid] { @apply border-2 border-red; }
+
+  .chip { @apply inline-flex h-11 min-w-[2.75rem] cursor-pointer items-center justify-center border border-stone bg-white px-3 font-semibold tabular-nums hover:border-black hover:bg-black hover:text-white; }
+  input:checked + .chip { @apply border-black bg-black text-white; }
+  input:focus-visible + .chip { outline: 3px solid #ff9500; outline-offset: 2px; }
+  input:disabled + .chip, .chip:disabled { @apply cursor-not-allowed border-line bg-white text-stone line-through; }
+
+  /* Cards share row lines across the grid, so every description, price and button lines up */
+  .product-grid { @apply grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4; }
+  .product-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+
+  .stars { --fill: 100%; background: linear-gradient(90deg, #000 var(--fill), #c4c4c4 var(--fill)); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: 0.1em; }
+
+  .site-header { @apply sticky top-0 z-40 border-b border-line bg-white transition-colors duration-200; }
+  .nav-link { @apply py-2 decoration-orange decoration-[3px] underline-offset-8 hover:underline; }
+  .over-hero { @apply border-transparent bg-black text-white; margin-bottom: calc(-4rem - 1px); }
+  .over-hero .icon-btn:hover { background: rgb(255 255 255 / 0.2); }
+  .over-hero.at-top { background: rgb(0 0 0 / 0.5); }
+  @media (min-width: 1024px) { .over-hero { margin-bottom: calc(-7.5rem - 1px); } }
+
+  /* Homepage slider. Slides lie on top of each other and fade. */
+  .hero { @apply relative overflow-hidden bg-black text-white; height: clamp(34rem, calc(100svh - 2.25rem), 60rem); touch-action: pan-y; }
+  .hero-slide { @apply absolute inset-0 opacity-0; transition: opacity 0.7s ease; }
+  .hero-slide[data-active] { @apply z-10 opacity-100; }
+  .hero-shade { @apply absolute inset-0; background: linear-gradient(to top, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.45) 45%, transparent 75%); }
+  @media (min-width: 1024px) {
+    .hero-shade { background: radial-gradient(ellipse 75% 95% at 0% 100%, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.55) 50%, transparent); }
+    .hero-shade-right { background: radial-gradient(ellipse 75% 95% at 100% 100%, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.55) 50%, transparent); }
+  }
+  .hero-arrow { @apply absolute top-1/2 z-20 hidden h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full bg-black text-white transition-colors hover:bg-orange hover:text-black sm:flex; }
+  .hero-dot { @apply flex h-11 w-7 items-center justify-center; }
+  .hero-dot span { @apply block h-2.5 w-2.5 rounded-full border-2 border-white; }
+  .hero-dot[aria-current] span { @apply border-orange bg-orange; }
+
+  .panel { @apply m-0 h-dvh max-h-none w-full max-w-md bg-white p-0 text-black; }
+  .panel-right { @apply ml-auto; }
+  .panel[open] { animation: slide-right 0.22s ease-out; }
+  .panel-left[open] { animation-name: slide-left; }
+  @keyframes slide-right { from { transform: translateX(100%); } }
+  @keyframes slide-left { from { transform: translateX(-100%); } }
+
+  /* Text pages: shipping, returns, FAQ */
+  .prose-page { @apply max-w-[68ch] text-lg leading-relaxed; }
+  .prose-page h2 { @apply heading mb-4 mt-14 text-2xl first:mt-0 sm:text-3xl; }
+  .prose-page h3 { @apply mb-1 mt-7 text-lg font-bold; }
+  .prose-page p + p { @apply mt-4; }
+  .prose-page ul { @apply mt-3 list-disc space-y-1.5 pl-5 marker:text-orange; }
+  .prose-page a:not(.btn) { @apply link; }
+}

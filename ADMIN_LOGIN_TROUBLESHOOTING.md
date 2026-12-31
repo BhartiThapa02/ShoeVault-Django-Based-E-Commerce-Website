@@ -53,7 +53,7 @@ python fix_admin.py
 
 **Check:**
 1. MySQL server is running
-2. Database credentials in `shoe_store/settings.py` are correct
+2. Database details in `.env` are correct
 3. Database `shoevault_db` exists
 
 **Fix:**
@@ -102,7 +102,7 @@ python reset_admin_password.py
 1. Make sure you're accessing: `http://127.0.0.1:8000/admin/`
 2. Don't use `localhost`, use `127.0.0.1`
 3. Clear browser cookies
-4. Make sure `DEBUG = True` in settings.py
+4. Make sure `DEBUG=True` in `.env`
 
 ## Step-by-Step Login Process
 

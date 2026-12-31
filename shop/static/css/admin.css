@@ -1,0 +1,42 @@
+/* ShoeVault colours for the admin panel */
+:root, html[data-theme="light"] {
+  --primary: #000;
+  --secondary: #000;
+  --accent: #ff9500;
+  --primary-fg: #fff;
+  --header-color: #fff;
+  --header-branding-color: #fff;
+  --header-bg: #000;
+  --header-link-color: #fff;
+  --breadcrumbs-bg: #f2f2f2;
+  --breadcrumbs-fg: #595959;
+  --breadcrumbs-link-fg: #000;
+  --link-fg: #000;
+  --link-hover-color: #595959;
+  --link-selected-fg: #000;
+  --button-bg: #000;
+  --button-hover-bg: #595959;
+  --default-button-bg: #ff9500;
+  --default-button-hover-bg: #d67d00;
+  --object-tools-bg: #000;
+  --object-tools-hover-bg: #595959;
+  --selected-row: #fff3e0;
+  --selected-bg: #fff3e0;
+}
+html[data-theme="dark"] {
+  --primary: #1f1f1f;
+  --secondary: #000;
+  --accent: #ff9500;
+  --header-bg: #000;
+  --breadcrumbs-bg: #1f1f1f;
+  --link-fg: #ffb44d;
+  --link-hover-color: #ff9500;
+  --link-selected-fg: #ff9500;
+  --button-bg: #595959;
+  --default-button-bg: #ff9500;
+  --default-button-hover-bg: #d67d00;
+  --object-tools-bg: #595959;
+}
+#header { border-bottom: 4px solid #ff9500; }
+#site-name a { font-weight: 800; letter-spacing: -0.02em; }
+.submit-row input.default, .button.default { color: #000; font-weight: 700; }

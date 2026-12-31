@@ -1,0 +1,16 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}See your order - ShoeVault{% endblock %}
+
+{% block content %}
+<div class="wrap max-w-xl pt-14 sm:pt-20">
+    <h1 class="heading text-3xl sm:text-4xl">See your order</h1>
+    <p class="mt-4 text-lg">To keep your address private, enter the email you used for order <span class="font-bold tabular-nums">{{ order_number }}</span>.</p>
+    <form method="post" class="mt-8">
+        {% csrf_token %}
+        <label for="email" class="mb-1.5 block font-semibold">Email</label>
+        <input id="email" type="email" name="email" required autocomplete="email" class="field">
+        <button class="btn btn-dark mt-5">Show my order</button>
+    </form>
+</div>
+{% endblock %}

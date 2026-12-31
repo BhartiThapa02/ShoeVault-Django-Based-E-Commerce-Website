@@ -1,0 +1,7 @@
+{% load shop_tags %}
+<dl class="space-y-2 tabular-nums">
+    <div class="flex justify-between"><dt>Shoes</dt><dd>{{ cart.subtotal|inr }}</dd></div>
+    <div class="flex justify-between"><dt>Delivery</dt><dd>{% if cart.shipping %}{{ cart.shipping|inr }}{% else %}Free{% endif %}</dd></div>
+    <div class="flex justify-between border-t border-line pt-3 text-xl font-bold"><dt>Total</dt><dd>{{ cart.total|inr }}</dd></div>
+</dl>
+{% if cart.left_for_free_shipping %}<p class="mt-3 bg-orange px-3 py-2 text-sm font-semibold">Add {{ cart.left_for_free_shipping|inr }} more for free delivery.</p>{% endif %}

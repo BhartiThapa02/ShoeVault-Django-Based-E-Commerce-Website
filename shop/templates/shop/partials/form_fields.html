@@ -1,0 +1,7 @@
+{% for field in form %}
+<div class="{% if field.name == 'city' or field.name == 'state' %}sm:col-span-1{% else %}sm:col-span-2{% endif %}">
+    <label for="{{ field.id_for_label }}" class="mb-1.5 block font-semibold">{{ field.label }}</label>
+    {{ field }}
+    {% if field.errors %}<p id="{{ field.name }}-error" class="mt-1.5 font-semibold text-red">{{ field.errors.0 }}</p>{% endif %}
+</div>
+{% endfor %}

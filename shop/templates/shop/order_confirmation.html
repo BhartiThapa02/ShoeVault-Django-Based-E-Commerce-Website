@@ -1,102 +1,46 @@
 {% extends 'shop/base.html' %}
+{% load shop_tags %}
 
-{% block title %}Order Confirmed - ShoeVault{% endblock %}
+{% block title %}Order {{ order.order_number }} - ShoeVault{% endblock %}
 
 {% block content %}
-<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-    <div class="bg-white rounded-2xl sm:rounded-3xl shadow-premium p-6 sm:p-10 md:p-12 text-center">
-        <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 mx-auto mb-4 sm:mb-6 gradient-bg rounded-full flex items-center justify-center">
-            <svg class="w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-            </svg>
-        </div>
-        
-        <h1 class="text-3xl sm:text-4xl font-bold mb-3 sm:mb-4">Order Confirmed!</h1>
-        <p class="text-lg sm:text-xl text-gray-600 mb-6 sm:mb-8">Thank you for your order, {{ order.customer_name }}!</p>
-        
-        <div class="bg-gray-50 rounded-xl sm:rounded-2xl p-6 sm:p-8 mb-6 sm:mb-8 text-left">
-            <h2 class="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">Order Details</h2>
-            
-            <div class="space-y-3 sm:space-y-4">
-                <div class="flex flex-col sm:flex-row sm:justify-between pb-3 sm:pb-4 border-b gap-1 sm:gap-0">
-                    <span class="text-gray-600 font-medium text-sm sm:text-base">Order Number</span>
-                    <span class="font-bold text-blue-600 text-sm sm:text-base">{{ order.order_number }}</span>
-                </div>
-                
-                <div class="flex flex-col sm:flex-row sm:justify-between pb-3 sm:pb-4 border-b gap-1 sm:gap-0">
-                    <span class="text-gray-600 font-medium text-sm sm:text-base">Total Amount</span>
-                    <span class="font-bold text-xl sm:text-2xl gradient-bg bg-clip-text text-transparent">₹{{ order.total_amount }}</span>
-                </div>
-                
-                <div class="flex flex-col sm:flex-row sm:justify-between pb-3 sm:pb-4 border-b gap-1 sm:gap-0">
-                    <span class="text-gray-600 font-medium text-sm sm:text-base">Payment Method</span>
-                    <span class="font-semibold text-sm sm:text-base">Cash on Delivery</span>
-                </div>
-                
-                <div class="flex flex-col sm:flex-row sm:justify-between pb-3 sm:pb-4 border-b gap-1 sm:gap-0">
-                    <span class="text-gray-600 font-medium text-sm sm:text-base">Order Date</span>
-                    <span class="font-semibold text-sm sm:text-base">{{ order.created_at|date:"F d, Y" }}</span>
-                </div>
-            </div>
-        </div>
-        
-        <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl sm:rounded-2xl p-5 sm:p-6 md:p-8 mb-6 sm:mb-8 text-left">
-            <h3 class="text-lg sm:text-xl font-bold mb-3 sm:mb-4">Shipping Address</h3>
-            <p class="text-gray-700 leading-relaxed text-sm sm:text-base">
-                {{ order.customer_name }}<br>
-                {{ order.customer_email }}<br>
-                {{ order.customer_phone }}<br><br>
-                {{ order.address }}<br>
-                {{ order.city }}, {{ order.state }} - {{ order.pincode }}
-            </p>
-        </div>
-        
-        <div class="bg-green-50 border-2 border-green-200 rounded-xl sm:rounded-2xl p-4 sm:p-5 md:p-6 mb-6 sm:mb-8">
-            <div class="flex items-start">
-                <svg class="w-6 h-6 sm:w-8 sm:h-8 text-green-600 mr-3 sm:mr-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-                <div class="text-left">
-                    <h3 class="font-bold text-green-900 text-base sm:text-lg mb-1 sm:mb-2">Delivery Information</h3>
-                    <p class="text-green-800 text-sm sm:text-base">Your order will be delivered in 3-5 business days. You will receive a confirmation call before delivery.</p>
-                </div>
-            </div>
-        </div>
-        
-        <div class="space-y-3 sm:space-y-4 mb-6 sm:mb-8">
-            <h3 class="font-bold text-base sm:text-lg mb-3 sm:mb-4">Order Items</h3>
-            {% for item in order.items.all %}
-            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-3 sm:p-4 bg-gray-50 rounded-xl">
-                <div class="flex-1 text-left">
-                    <p class="font-semibold text-sm sm:text-base">{{ item.product.name }}</p>
-                    <p class="text-gray-600 text-xs sm:text-sm">Quantity: {{ item.quantity }}</p>
-                </div>
-                <p class="font-bold text-blue-600 text-base sm:text-lg">₹{{ item.get_total }}</p>
-            </div>
-            {% endfor %}
-        </div>
-        
-        <div class="mt-6 sm:mt-8 flex gap-4 justify-center">
-            <a href="{% url 'home' %}" class="px-6 sm:px-8 py-3 sm:py-4 gradient-bg text-white rounded-xl font-bold hover:opacity-90 transition-all shadow-lg text-sm sm:text-base">
-                Continue Shopping
-            </a>
-        </div>
+<div class="bg-orange">
+    <div class="wrap py-14 sm:py-20">
+        {% if order.payment_status == 'cancelled' %}
+        <h1 class="display text-4xl sm:text-7xl">Order cancelled</h1>
+        <p class="mt-5 text-xl font-medium">Order {{ order.order_number }} was cancelled.</p>
+        {% else %}
+        <h1 class="display text-4xl sm:text-7xl">Order placed</h1>
+        <p class="mt-5 max-w-xl text-xl font-medium">Thank you, {{ order.customer_name }}. Your shoes should arrive in 3 to 5 business days. We will call you before delivery.</p>
+        {% endif %}
     </div>
-</section>
-{% endblock %}
-
-        {% block extra_js %}
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const existing = CartStorage.getCart();
-        CartStorage.saveCart({});
-        CartStorage.updateCartCount();
-        localStorage.setItem('shoevault_last_order', JSON.stringify({
-            order_number: '{{ order.order_number }}',
-            total_amount: '{{ order.total_amount }}',
-            customer: '{{ order.customer_name }}',
-            created_at: '{{ order.created_at|date:"F d, Y" }}'
-        }));
-    });
-</script>
+</div>
+<div class="wrap grid gap-12 pt-12 lg:grid-cols-[1fr_24rem] lg:gap-20">
+    <section>
+        <h2 class="heading text-2xl">What you ordered</h2>
+        <ul class="mt-5 divide-y divide-line border-y border-line">
+            {% for item in order.items.all %}
+            <li class="flex gap-4 py-5">
+                <img src="{{ item.product.image_url }}" alt="" width="96" height="96" class="h-20 w-20 bg-mist object-cover sm:h-24 sm:w-24">
+                <div class="flex-1"><p class="text-lg font-bold leading-snug">{{ item.product.name }}</p><p class="mt-1 text-stone">{% if item.size %}UK size {{ item.size }}, {% endif %}quantity {{ item.quantity }}</p></div>
+                <p class="font-bold tabular-nums">{{ item.get_total|inr }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+        <dl class="mt-5 space-y-2 tabular-nums">
+            <div class="flex justify-between"><dt>Shoes</dt><dd>{{ order.subtotal|inr }}</dd></div>
+            <div class="flex justify-between"><dt>Delivery</dt><dd>{% if order.shipping_amount %}{{ order.shipping_amount|inr }}{% else %}Free{% endif %}</dd></div>
+            <div class="flex justify-between border-t border-line pt-3 text-xl font-bold"><dt>{% if order.payment_status == 'pending' %}To pay on delivery{% else %}Total{% endif %}</dt><dd>{{ order.total_amount|inr }}</dd></div>
+        </dl>
+        <a href="{% url 'shop' %}" class="btn btn-dark mt-10">Continue shopping</a>
+    </section>
+    <aside class="space-y-7 self-start bg-mist p-6">
+        <div><h2 class="font-bold">Order number</h2><p class="mt-1 tabular-nums">{{ order.order_number }}</p></div>
+        <div><h2 class="font-bold">Order date</h2><p class="mt-1">{{ order.created_at|date:"j F Y" }}</p></div>
+        <div><h2 class="font-bold">Delivery address</h2>
+            <address class="mt-1 not-italic leading-relaxed">{{ order.customer_name }}<br>{{ order.address|linebreaksbr }}<br>{{ order.city }}, {{ order.state }} {{ order.pincode }}<br>{{ order.customer_phone }}<br><span class="break-words">{{ order.customer_email }}</span></address>
+        </div>
+        <p class="text-sm text-stone">Keep your order number. To open this page on another device, you will need the email above.</p>
+    </aside>
+</div>
 {% endblock %}
