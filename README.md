@@ -1,4 +1,4 @@
-# ShoeVault - Premium Footwear E-Commerce Platform
+# ShoeVault: Multi-Brand Shoe Store
 
 <div align="center">
 
@@ -20,14 +20,14 @@
 
 ---
 
-A modern, fully-featured e-commerce Django application for selling premium footwear with premium UI/UX design.
+An online store for sneakers, sports shoes, casual shoes and boots from many brands, built with Django, MySQL and Tailwind CSS.
 
 ## 🚀 Quick Start
 
 ```bash
 # Clone the repository
-git clone https://github.com/BhartiThapa02/ShoeVault-Django-Based-E-Commerce-Website.git
-cd ShoeVault-Django-Based-E-Commerce-Website
+git clone https://github.com/BhartiThapa02/shoevault-django-ecommerce.git
+cd shoevault-django-ecommerce
 
 # Install dependencies
 pip install -r requirements.txt
@@ -116,7 +116,7 @@ _Checkout with order confirmation_
 1. **Clone the repository or navigate to the project directory**
 
    ```bash
-   cd myfirstapp_django
+   cd shoevault-django-ecommerce
    ```
 
 2. **Install dependencies**
@@ -161,7 +161,7 @@ _Checkout with order confirmation_
 ## Project Structure
 
 ```
-myfirstapp_django/
+shoevault-django-ecommerce/
 ├── shop/                    # Main application
 │   ├── templates/
 │   │   ├── shop/           # Frontend templates
