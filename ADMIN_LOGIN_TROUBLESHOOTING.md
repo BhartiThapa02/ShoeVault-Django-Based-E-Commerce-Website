@@ -41,7 +41,7 @@ python fix_admin.py
    ```
 
 2. **Verify your username:**
-   - Your current username is: `bharti`
+   - Use the username you chose with `createsuperuser`
    - Make sure you're typing it correctly (case-sensitive)
 
 3. **Clear browser cookies:**
@@ -115,7 +115,7 @@ python reset_admin_password.py
    - Go to: `http://127.0.0.1:8000/admin/`
 
 3. **Login credentials:**
-   - Username: `bharti` (or your username)
+   - Username: your admin username
    - Password: (use the password you set)
 
 4. **If login fails:**
