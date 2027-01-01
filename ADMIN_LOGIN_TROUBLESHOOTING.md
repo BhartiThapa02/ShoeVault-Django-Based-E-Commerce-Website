@@ -152,14 +152,7 @@ This will show:
    python manage.py createsuperuser
    ```
 
-## Current User Status
-
-Based on the last check:
-- ✅ Database connection: Working
-- ✅ User exists: `bharti`
-- ✅ Is Superuser: Yes
-- ✅ Is Active: Yes
-- ✅ Email: bharti@gmail.com
+## Still Not Working?
 
 If you still can't log in, try resetting the password using:
 ```bash
