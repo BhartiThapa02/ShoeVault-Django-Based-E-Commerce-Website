@@ -12,7 +12,7 @@ python reset_admin_password.py
 
 Or specify username and password:
 ```bash
-python reset_admin_password.py bharti your_new_password
+python reset_admin_password.py your_username your_new_password
 ```
 
 ### 2. Create a New Superuser
