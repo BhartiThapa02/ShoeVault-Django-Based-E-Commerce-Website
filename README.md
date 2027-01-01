@@ -3,24 +3,25 @@
 <div align="center">
 
 ![Django](https://img.shields.io/badge/Django-4.2+-092E20?style=for-the-badge&logo=django&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.9+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-5.7+-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
+![Purpose](https://img.shields.io/badge/Purpose-Learning-blueviolet?style=for-the-badge)
 ![Version](https://img.shields.io/badge/Version-2.0.0-brightgreen?style=for-the-badge)
 ![E-commerce](https://img.shields.io/badge/E--Commerce-Platform-FF6B6B?style=for-the-badge&logo=shopping-cart&logoColor=white)
 ![Responsive](https://img.shields.io/badge/Responsive-Design-4ECDC4?style=for-the-badge&logo=responsive-design&logoColor=white)
 ![Frontend](https://img.shields.io/badge/Frontend-TailwindCSS-06B6D4?style=for-the-badge&logo=css3&logoColor=white)
 ![Database](https://img.shields.io/badge/Database-MySQL-00758F?style=for-the-badge&logo=mysql&logoColor=white)
-![Code Quality](https://img.shields.io/badge/Code-Quality%20Assured-00D9FF?style=for-the-badge&logo=code-quality&logoColor=white)
 
 </div>
 
 ---
 
 An online store for sneakers, sports shoes, casual shoes and boots from many brands, built with Django, MySQL and Tailwind CSS.
+
+> This is a learning project. The shop, products and orders are not real.
 
 ## 🚀 Quick Start
 
@@ -54,8 +55,6 @@ python manage.py runserver
 <div align="center">
 
 [![Get Started](https://img.shields.io/badge/Get-Started-brightgreen?style=for-the-badge&logo=rocket&logoColor=white)](#installation)
-[![Documentation](https://img.shields.io/badge/Documentation-Available-blue?style=for-the-badge&logo=read-the-docs&logoColor=white)](#)
-[![Contributions](https://img.shields.io/badge/Contributions-Welcome-success?style=for-the-badge&logo=github&logoColor=white)](https://github.com)
 
 </div>
 
@@ -107,7 +106,7 @@ _Checkout with order confirmation_
 
 ## Requirements
 
-- Python 3.8+
+- Python 3.9+
 - MySQL Server 5.7+ or MariaDB 10.2+
 - pip
 
@@ -306,4 +305,4 @@ For detailed troubleshooting, see [ADMIN_LOGIN_TROUBLESHOOTING.md](ADMIN_LOGIN_T
 
 ## License
 
-This project is for educational/demonstration purposes.
+This project is for learning.

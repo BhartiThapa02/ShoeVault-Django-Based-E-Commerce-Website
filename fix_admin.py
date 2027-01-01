@@ -4,7 +4,6 @@ This script helps diagnose and fix admin login issues.
 """
 
 import os
-import sys
 import django
 
 # Setup Django
@@ -12,7 +11,6 @@ os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'shoe_store.settings')
 django.setup()
 
 from django.contrib.auth import get_user_model
-from django.contrib.auth.models import User
 from django.db import connection
 
 User = get_user_model()
@@ -156,7 +154,7 @@ def main():
         return
     
     # Check users
-    has_users = check_users()
+    check_users()
     
     print("\n" + "=" * 50)
     print("Options:")
